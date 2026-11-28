@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import {
   MapPin, Phone, Mail, Clock, ChevronRight,
-  Star, Utensils, Wine, Leaf,
+  Star, Wine, Leaf,
 } from 'lucide-react'
 import { itemFadeIn, pageTransition } from '../../app/core/motion'
 import {

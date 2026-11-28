@@ -221,6 +221,7 @@ export function AdminPanel({
                 confirmDelete={confirmDelete}
                 setConfirmDelete={setConfirmDelete}
                 onUpdateStatus={updateResStatus}
+                onUpdateNote={updateResNote}
                 onDelete={deleteRes}
               />
             )}
@@ -352,7 +353,7 @@ function OverviewTab({
 function ReservationsTab({
   reservations, allReservations, resFilter, setResFilter, resSearch, setResSearch,
   expandedRes, setExpandedRes, notesDraft, setNotesDraft,
-  confirmDelete, setConfirmDelete, onUpdateStatus, onDelete,
+  setConfirmDelete, onUpdateStatus, onUpdateNote, 
 }: {
   reservations: Reservation[]
   allReservations: Reservation[]
@@ -366,6 +367,7 @@ function ReservationsTab({
   setNotesDraft: (fn: (p: Record<string, string>) => Record<string, string>) => void
   confirmDelete: { type: 'res' | 'ticket'; id: string } | null
   setConfirmDelete: (v: { type: 'res' | 'ticket'; id: string } | null) => void
+  onUpdateNote: (id: string) => Promise<void>
   onUpdateStatus: (id: string, status: ReservationStatus) => Promise<void>
   onDelete: (id: string) => Promise<void>
 }) {
@@ -529,7 +531,7 @@ function ReservationsTab({
                           <Button
                             size="sm"
                             variant="ghost"
-                            onClick={() => updateResNote(r.id)}
+                            onClick={() => onUpdateNote(r.id)}
                             disabled={(notesDraft[r.id] ?? r.adminNote ?? '') === (r.adminNote ?? '')}
                           >
                             Save Note
@@ -601,8 +603,7 @@ function TicketsTab({
   tickets, ticketFilter, setTicketFilter,
   expandedTicket, setExpandedTicket,
   replyDraft, setReplyDraft,
-  confirmDelete, setConfirmDelete,
-  onReply, onDelete,
+  setConfirmDelete, onReply,
 }: {
   tickets: SupportTicket[]
   ticketFilter: TicketStatus | 'All'

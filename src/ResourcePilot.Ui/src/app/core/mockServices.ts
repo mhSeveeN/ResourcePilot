@@ -12,15 +12,13 @@
 
 
 import { reservationApiService } from '../../shared/reservationApi'
-import { floorTables, ADMIN_EMAIL } from './constants'
+import { ADMIN_EMAIL } from './constants'
 import type {
   AdminSession,
   Reservation,
-  ReservationDraft,
   SupportTicket,
   TicketCategory,
   TicketStatus,
-  ReservationStatus,
 } from './types'
 
 // ─── helpers ────────────────────────────────────────────────────────────────

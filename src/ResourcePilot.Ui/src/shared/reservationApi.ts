@@ -165,7 +165,7 @@ async cancel(id: string, cookieId: string): Promise<void> {
   },
 
   /** Changing reservation status - only for admin */
-  async updateStatus(id: string, status: ReservationStatus): Promise<void> {
+  async updateStatus(id: string, status: ReservationStatus, _adminNote?:string): Promise<void> {
     const res = await fetch(`${API_BASE}/Reservation/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
@@ -175,11 +175,11 @@ async cancel(id: string, cookieId: string): Promise<void> {
   },
 
   /** Note update for admin by reservation */
-  async updateNote(id: string, adminNote: string): Promise<void> {
+  async updateNote(id: string, _adminNote?: string): Promise<void> {
     const res = await fetch(`${API_BASE}/Reservation/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ adminNote }),
+      body: JSON.stringify({ adminNote: _adminNote }),
     });
     if (!res.ok) throw new Error('Błąd aktualizacji notatki rezerwacji');
     },
