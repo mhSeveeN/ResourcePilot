@@ -10,6 +10,7 @@ import { ReservationsTimeline } from '../features/reservations/ReservationsTimel
 import { ContactForm } from '../features/tickets/ContactForm'
 import { ToastStack, type ToastItem } from '../shared/ui/ToastStack'
 import { Navbar, type ViewKey } from './Navbar'
+import { uuid } from '../shared/uuid'
 
 export function AppShell() {
   const [view, setView] = useState<ViewKey>('landing')
@@ -24,7 +25,7 @@ export function AppShell() {
   }, [])
 
   const pushToast = (title: string, message: string, type: ToastItem['type'] = 'success') => {
-    const id = crypto.randomUUID()
+    const id = uuid()
     setToasts((prev) => [...prev, { id, title, message, type }])
     setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), 3200)
   }

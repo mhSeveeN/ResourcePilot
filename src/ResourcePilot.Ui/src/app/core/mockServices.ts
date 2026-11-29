@@ -13,6 +13,7 @@
 
 import { reservationApiService } from '../../shared/reservationApi'
 import { ADMIN_EMAIL } from './constants'
+import { uuid } from '../../shared/uuid'
 import type {
   AdminSession,
   Reservation,
@@ -60,7 +61,7 @@ const COOKIE_KEY = 'lt_guest_id'
 export function getGuestCookieId(): string {
   const match = document.cookie.split('; ').find((row) => row.startsWith(`${COOKIE_KEY}=`))
   if (match) return match.split('=')[1]
-  const id = crypto.randomUUID()
+  const id = uuid()
   const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString()
   document.cookie = `${COOKIE_KEY}=${id}; expires=${expires}; path=/; SameSite=Lax`
   return id
@@ -239,7 +240,7 @@ export const adminAuthService = {
       throw new Error('Invalid credentials.')
     }
     const session: AdminSession = {
-      token: `admin-token-${crypto.randomUUID()}`,
+      token: `admin-token-${uuid()}`,
       email: ADMIN_EMAIL,
       expiresAt: new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString(),
     }
