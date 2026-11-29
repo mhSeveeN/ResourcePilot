@@ -9,7 +9,7 @@
 import type { Reservation, ReservationDraft, ReservationStatus } from '../app/core/types'
 import { floorTables } from '../app/core/constants'
 
-const API_BASE = "http://localhost:5275/api";
+const API_BASE = "/api";
 
 // Mapping between frontend reservation status and backend status
 // Backend use: "pending", "confirmed", "cancelled"
